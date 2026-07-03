@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Downloadable Customer Support Reports</h1>
+
+<p>This page provides support issue category reporting and full ticket data export.</p>
+
+<a class="button" href="/download-report">⬇ Download Full Support Report CSV</a>
+
+<table>
+<tr><th>Issue Category</th><th>Total Tickets</th><th>Average Rating</th><th>Avg Resolution Days</th></tr>
+{% for row in summary %}
+<tr>
+<td>{{ row.issue_category }}</td>
+<td>{{ row.total_tickets }}</td>
+<td>{{ "{:.2f}".format(row.average_rating) }}</td>
+<td>{{ "{:.2f}".format(row.average_resolution_days) }}</td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

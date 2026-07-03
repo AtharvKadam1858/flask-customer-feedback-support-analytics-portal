@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Support Analytics Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2>🎧 Customer Support Analytics Portal</h2>
+    <div>
+        <a href="/">Dashboard</a>
+        <a href="/reports">Reports</a>
+        <a href="/api">API Docs</a>
+    </div>
+</nav>
+
+<div class="container">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>REST API Documentation</h1>
+
+<div class="card">
+    <h3>GET /api/kpis</h3>
+    <p>Returns total tickets, resolved tickets, pending tickets, average rating, and average resolution days.</p>
+</div>
+
+<div class="card">
+    <h3>GET /api/monthly-tickets</h3>
+    <p>Returns monthly ticket counts and resolved ticket counts.</p>
+</div>
+
+<div class="card">
+    <h3>GET /api/category-analysis</h3>
+    <p>Returns issue category-wise ticket count, rating, and resolution analysis.</p>
+</div>
+
+<div class="card">
+    <h3>GET /api/agent-performance</h3>
+    <p>Returns support agent performance metrics.</p>
+</div>
+{% endblock %}

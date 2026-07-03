@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Customer Feedback & Support Dashboard</h1>
+
+<div class="kpi-grid">
+    <div class="card">Total Tickets<br><strong>{{ kpis.total_tickets }}</strong></div>
+    <div class="card">Resolved Tickets<br><strong>{{ kpis.resolved_tickets }}</strong></div>
+    <div class="card">Pending Tickets<br><strong>{{ kpis.pending_tickets }}</strong></div>
+    <div class="card">Average Rating<br><strong>{{ kpis.average_rating }}/5</strong></div>
+    <div class="card">Avg Resolution Days<br><strong>{{ kpis.average_resolution_days }}</strong></div>
+</div>
+
+<h2>Monthly Ticket Trend</h2>
+<table>
+<tr><th>Month</th><th>Total Tickets</th><th>Resolved Tickets</th></tr>
+{% for row in monthly %}
+<tr>
+<td>{{ row.month }}</td>
+<td>{{ row.ticket_count }}</td>
+<td>{{ row.resolved_tickets }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<h2>Issue Category Analysis</h2>
+<table>
+<tr><th>Issue Category</th><th>Tickets</th><th>Average Rating</th><th>Avg Resolution Days</th></tr>
+{% for row in category %}
+<tr>
+<td>{{ row.issue_category }}</td>
+<td>{{ row.ticket_count }}</td>
+<td>{{ "{:.2f}".format(row.average_rating) }}</td>
+<td>{{ "{:.2f}".format(row.average_resolution_days) }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<h2>Top Agent Performance</h2>
+<table>
+<tr><th>Agent</th><th>Team</th><th>Assigned Tickets</th><th>Resolved Tickets</th><th>Average Rating</th></tr>
+{% for row in agent_performance %}
+<tr>
+<td>{{ row.agent_name }}</td>
+<td>{{ row.team }}</td>
+<td>{{ row.assigned_tickets }}</td>
+<td>{{ row.resolved_tickets }}</td>
+<td>{{ "{:.2f}".format(row.average_rating) }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<h2>Sentiment Analysis</h2>
+<table>
+<tr><th>Sentiment</th><th>Tickets</th><th>Average Rating</th></tr>
+{% for row in sentiment %}
+<tr>
+<td>{{ row.sentiment }}</td>
+<td>{{ row.ticket_count }}</td>
+<td>{{ "{:.2f}".format(row.average_rating) }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<h2>Priority Analysis</h2>
+<table>
+<tr><th>Priority</th><th>Total Tickets</th><th>Pending Tickets</th></tr>
+{% for row in priority %}
+<tr>
+<td>{{ row.priority }}</td>
+<td>{{ row.ticket_count }}</td>
+<td>{{ row.pending_tickets }}</td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}
